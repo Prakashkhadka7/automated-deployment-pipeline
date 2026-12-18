@@ -2,28 +2,79 @@ name: Node.js CI
 
 on: 
     push:
-        branches: [main,feature/understand-git]
+       branches: 
+        - main
+        - feature/advanced-github-actions
     pull_request:
-        branches: [main]
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Run tests
-        run: npm test
-
-
+        branches:
+            - main
+    workflow_dispatch:
     
+permissions: 
+    contents: read
+
+env: 
+   APP_ENV: ci
+
+
+jobs: 
+    test:
+        name: Run Tests
+        runs-on: ubuntu-latest
+    
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v4
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                node-version: 22
+                cache: npm 
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Run tests
+              run: npm test
+
+            - name: Display Environment
+              run: echo "Running in $APP_ENV environment"
+
+    package: 
+        name: Build package
+        runs-on: ubuntu-latest
+        steps: 
+        - name: Checkout Repository
+          uses: actions/checkout@v4
+            
+        - name: Setup Node.js
+          uses: actions/setup-node@v4
+          with: 
+                node-version: 22
+                cache: npm
+        - name: Install Dependencies
+          run: npm ci
+
+        - name: Package Application
+          run: npm run build
+
+        - name: Upload public Artifact
+          uses: actions/upload-artifact@v4
+          with: 
+            name : node package
+            path: "*.tgz"
+            retention-days: 7
+    verify:
+        name: Verify Pipeline
+        runs-on: ubuntu-latest
+        needs: [test,package]
+        
+        steps: 
+            - name: Pipeline Successful
+              run: echo "Tests and packaging completed successfully!"
+        
+
+
+
+
+
