@@ -1,13 +1,14 @@
 {
-  "name": "ci-cd-learning",
+  "name": "automated-deployment-pipeline",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "test": "node --test"
+    "test": "node --test",
+    "build":"npm pack"
   },
   "keywords": [],
-  "author": "",
+  "author": "Prakash Khadka",
   "license": "ISC"
 }
