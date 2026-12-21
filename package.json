@@ -9,6 +9,6 @@
     "build":"npm pack"
   },
   "keywords": [],
-  "author": "",
+  "author": "Prakash Khadka",
   "license": "ISC"
 }
